@@ -2,12 +2,21 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    ":dependencyDashboard",
-    "schedule:automergeEarlyMondays"
+    ":dependencyDashboard"
+  ],
+  "schedule": [
+    "* * * * 1"
+  ],
+  "updateNotScheduled": false,
+  "automergeSchedule": [
+    "* * * * 1"
   ],
   "lockFileMaintenance": {
     "enabled": true,
-    "automerge": true
+    "automerge": true,
+    "schedule": [
+      "* * * * 1"
+    ]
   },
   "customManagers": [
     {
