@@ -26,8 +26,8 @@ reqwest = { version = "=0.13.5", features = ["json"] }
 rust-i18n = "=4.2.4"
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = "=1.0.154"
-specta = "=2.0.0-rc.28"
-specta-typescript = "=0.0.15"
+specta = "=2.0.0-rc.29"
+specta-typescript = "=0.0.16"
 sys-locale = "=0.3.2"
 tauri = { version = "=2.13.0", features = [] }
 tauri-plugin-dialog = "=2.9.0"
@@ -37,7 +37,7 @@ tauri-plugin-opener = "=2.7.3"
 tauri-plugin-process = "=2.4.0"
 tauri-plugin-store = "=2.5.1"
 tauri-plugin-updater = "=2.14.1"
-tauri-specta = { version = "=2.0.0-rc.29", features = ["derive", "typescript"] }
+tauri-specta = { version = "=2.0.0-rc.30", features = ["derive", "typescript"] }
 time = { version = "=0.3.55", features = ["parsing", "formatting"] }
 url = "=2.5.9"
 
