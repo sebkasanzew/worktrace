@@ -56,6 +56,8 @@ i18n
       it: { translation: it },
     },
     fallbackLng: "en",
+    keySeparator: false,
+    nsSeparator: false,
     debug: import.meta.env.DEV,
 
     interpolation: {
