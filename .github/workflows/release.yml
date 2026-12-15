@@ -26,11 +26,8 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
+          generate_release_notes: true
           body: |
-            ## What's New
-
-            See the [CHANGELOG](https://github.com/sebkasanzew/worktrace/blob/main/UPDATES.md) for details.
-
             ## Installation
 
             - **macOS**: Download the `.dmg` file

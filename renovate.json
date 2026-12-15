@@ -4,6 +4,9 @@
     "config:recommended",
     ":dependencyDashboard"
   ],
+  "addLabels": [
+    "dependencies"
+  ],
   "prConcurrentLimit": 4,
   "schedule": [
     "* * * * 1"
