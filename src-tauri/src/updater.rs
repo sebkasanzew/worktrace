@@ -17,7 +17,6 @@ pub struct UpdateInfo {
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn check_update(
     app: AppHandle,
     state: State<'_, UpdaterState>,
@@ -114,7 +113,6 @@ struct ProgressEvent {
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn install_update(
     app: AppHandle,
     state: State<'_, UpdaterState>,

@@ -18,7 +18,6 @@ struct WindowState {
 }
 
 #[tauri::command]
-#[specta::specta]
 async fn set_mini_mode(
     app: tauri::AppHandle,
     enable: bool,
