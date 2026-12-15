@@ -7,6 +7,8 @@ description: >-
 
 # Publish a Worktrace Release
 
+Prefer triggering `.github/workflows/auto-release.yml` (`gh workflow run auto-release.yml -f bump=<auto|patch|minor|major>`) when `RELEASE_GITHUB_TOKEN` is configured; it opens the version-bump PR with auto-merge, tags `main` after merge, and triggers `.github/workflows/release.yml`. Use the manual workflow below when cutting a release locally.
+
 For CI pipeline internals, required GitHub secrets, local dry-runs, and failed-tag recovery, see [docs/RELEASE.md](../../../docs/RELEASE.md).
 
 ## Workflow

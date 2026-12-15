@@ -1,0 +1,151 @@
+name: Auto Release
+
+permissions:
+  contents: write
+  pull-requests: write
+
+on:
+  schedule:
+    # Mondays at 18:00 UTC (after Renovate's Monday dependency updates)
+    - cron: "0 18 * * 1"
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Version bump type (auto inspects commits since last tag)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - patch
+          - minor
+          - major
+  push:
+    branches:
+      - main
+
+jobs:
+  prepare-release:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify RELEASE_GITHUB_TOKEN
+        env:
+          RELEASE_TOKEN: ${{ secrets.RELEASE_GITHUB_TOKEN }}
+        run: |
+          if [ -z "$RELEASE_TOKEN" ]; then
+            echo "Error: RELEASE_GITHUB_TOKEN secret is not set. See docs/RELEASE.md."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_GITHUB_TOKEN }}
+
+      - name: Check for existing release PR
+        id: existing_pr
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_GITHUB_TOKEN }}
+        run: |
+          OPEN_PRS=$(gh pr list --base main --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("chore/release-"))] | length')
+          if [ "$OPEN_PRS" -gt 0 ]; then
+            echo "An open release PR already exists; skipping."
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.existing_pr.outputs.exists == 'false'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      - name: Calculate next version
+        if: steps.existing_pr.outputs.exists == 'false'
+        id: version
+        run: node scripts/next-version.mts "${{ inputs.bump || 'auto' }}"
+
+      - name: Setup Rust
+        if: steps.existing_pr.outputs.exists == 'false' && steps.version.outputs.should_release == 'true'
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Bump version and sync Cargo.lock
+        if: steps.existing_pr.outputs.exists == 'false' && steps.version.outputs.should_release == 'true'
+        run: |
+          NEXT="${{ steps.version.outputs.next_version }}"
+          node scripts/bump-version.mts "$NEXT"
+          cargo update --workspace --manifest-path src-tauri/Cargo.toml
+
+      - name: Create release PR and enable auto-merge
+        if: steps.existing_pr.outputs.exists == 'false' && steps.version.outputs.should_release == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_GITHUB_TOKEN }}
+        run: |
+          NEXT="${{ steps.version.outputs.next_version }}"
+          BRANCH="chore/release-${NEXT}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git checkout -b "$BRANCH"
+          git add package.json src-tauri/tauri.conf.json src-tauri/Cargo.toml src-tauri/Cargo.lock
+          git commit -m "chore(release): bump version to ${NEXT}"
+          git push --no-follow-tags -u origin "$BRANCH"
+
+          PR_URL=$(gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore(release): bump version to ${NEXT}" \
+            --body "Automated release bump to \`v${NEXT}\`. Once CI passes and this PR merges, \`v${NEXT}\` will be tagged on \`main\` and published automatically.")
+
+          gh pr merge "$PR_URL" --auto --rebase --delete-branch
+
+  tag-release:
+    if: >-
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' &&
+      startsWith(github.event.head_commit.message, 'chore(release): bump version to ')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify RELEASE_GITHUB_TOKEN
+        env:
+          RELEASE_TOKEN: ${{ secrets.RELEASE_GITHUB_TOKEN }}
+        run: |
+          if [ -z "$RELEASE_TOKEN" ]; then
+            echo "Error: RELEASE_GITHUB_TOKEN secret is not set. See docs/RELEASE.md."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.RELEASE_GITHUB_TOKEN }}
+
+      - name: Tag and push release
+        run: |
+          COMMIT_MSG=$(git log -1 --pretty=%s)
+          VERSION=$(echo "$COMMIT_MSG" | sed -nE 's/^chore\(release\): bump version to ([0-9]+\.[0-9]+\.[0-9]+)$/\1/p')
+          if [ -z "$VERSION" ]; then
+            echo "Commit message did not match expected release format: $COMMIT_MSG"
+            exit 0
+          fi
+
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          if [ "$VERSION" != "$PKG_VERSION" ]; then
+            echo "Error: commit version ($VERSION) does not match package.json ($PKG_VERSION)"
+            exit 1
+          fi
+
+          TAG="v${VERSION}"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "Tag $TAG already exists; skipping."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "$TAG" -m "Release ${TAG}"
+          git push origin "$TAG"
