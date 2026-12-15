@@ -24,8 +24,8 @@ keyring = "=4.2.0"
 log = "=0.4.35"
 reqwest = { version = "=0.13.5", features = ["json"] }
 rust-i18n = "=4.2.4"
-serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.154"
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
 specta = "=2.0.0-rc.29"
 specta-typescript = "=0.0.16"
 sys-locale = "=0.3.2"
