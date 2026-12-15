@@ -1,11 +1,15 @@
 # Releasing Worktrace
 
-Worktrace releases are automated through GitHub Actions (`.github/workflows/release.yml`) and triggered by pushing a version tag matching `v*` (for example, `v0.5.0`).
+Worktrace releases are automated through two GitHub Actions workflows:
+
+- **Scheduled / automatic PR + tagging** (`.github/workflows/auto-release.yml`): runs every Monday at 18:00 UTC (after Renovate's Monday updates) or manually via `workflow_dispatch`. If releasable commits (anything other than `docs:` or `chore(release):`) landed since the last `v*` tag, it computes the next semantic version (`scripts/next-version.mts`), bumps versions, opens a `chore/release-<x.y.z>` PR with auto-merge enabled, and—once merged into `main`—tags `v<x.y.z>` directly on `main`.
+- **Build & publish** (`.github/workflows/release.yml`): triggered by pushing a `v*` tag, builds signed macOS/Windows installers, merges `latest.json`, generates categorized GitHub release notes (`.github/release.yml`), and updates Homebrew and Scoop.
 
 ## Prerequisites
 
 - Push access to `main` and tags on `sebkasanzew/worktrace`.
 - Repository secrets configured in GitHub Actions:
+  - `RELEASE_GITHUB_TOKEN` (required for `auto-release.yml`) — Fine-grained PAT scoped to `sebkasanzew/worktrace` with `Contents: Read and write` and `Pull requests: Read and write` (needed so automated PRs trigger CI and tag pushes trigger `release.yml`).
   - `TAURI_SIGNING_PRIVATE_KEY` (required) — private key matching `plugins.updater.pubkey` in `src-tauri/tauri.conf.json`.
   - `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` (required if key is password-protected).
   - `HOMEBREW_TAP_REPO` (optional) — target repo (e.g., `owner/homebrew-tap`) for `Casks/worktrace.rb`.
