@@ -30,7 +30,7 @@
     "release:hash": "node scripts/hash-artifacts.mts",
     "release:manifests": "node scripts/generate-package-manifests.mts",
     "gen:zod:bindings": "ts-to-zod --config bindings && biome check --write src/types/bindings.zod.ts",
-    "i18n:extract": "i18next",
+    "i18n:extract": "i18next-cli extract",
     "ui:add": "pnpm dlx shadcn@latest add"
   },
   "engines": {
@@ -80,7 +80,7 @@
     "@types/react-dom": "19.3.0",
     "@typescript/native": "npm:typescript@7.0.2",
     "@vitejs/plugin-react": "6.3.1",
-    "i18next-parser": "9.4.0",
+    "i18next-cli": "1.98.0",
     "merge-partially": "2.0.2",
     "tailwindcss": "4.3.5",
     "ts-to-zod": "5.1.0",
