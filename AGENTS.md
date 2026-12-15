@@ -26,3 +26,4 @@ Format: `<type>(<scope>): <description>` (e.g., `feat(jira): add worklog support
 - [e2e/README.md](e2e/README.md) — Playwright E2E tests
 - [docs/LOGGING.md](docs/LOGGING.md) — logging setup and best practices
 - [docs/UPDATES.md](docs/UPDATES.md) — auto-update functionality
+- [docs/RELEASE.md](docs/RELEASE.md) — CI release pipeline internals, signing secrets, local dry-runs, and failed-tag recovery
