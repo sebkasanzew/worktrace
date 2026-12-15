@@ -41,7 +41,7 @@ function generateJiraConfig(options: { override?: Partial<JiraSettings> } = {}):
   return options.override ? mergePartially.deep(response, options.override) : response
 }
 
-const defaultAppSettings: AppSettings = {
+const defaultAppSettings: Required<AppSettings> = {
   general: {
     theme: "system",
     worklogTypes: [],

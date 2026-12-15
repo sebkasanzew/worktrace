@@ -6,7 +6,6 @@ use super::types::*;
 use super::requests::{create_client_request, RequestConfig};
 
 #[tauri::command]
-#[specta::specta]
 pub async fn jira_add_worklog(
     connection: JiraConnection,
     issue_key: String,
@@ -90,7 +89,6 @@ pub async fn jira_add_worklog(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn jira_update_worklog(
     connection: JiraConnection,
     issue_key: String,
@@ -167,7 +165,6 @@ pub async fn jira_update_worklog(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn jira_delete_worklog(
     connection: JiraConnection,
     issue_key: String,
@@ -195,7 +192,6 @@ pub async fn jira_delete_worklog(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn jira_get_worklogs(
     connection: JiraConnection,
     issue_key: String,
@@ -301,7 +297,6 @@ pub fn parse_worklog_comment(comment: Option<&serde_json::Value>) -> Option<Stri
 /// Get all worklogs for the current user within a date range
 /// Uses JQL to find issues with worklogs in the date range, then fetches and filters worklogs
 #[tauri::command]
-#[specta::specta]
 pub async fn jira_get_user_worklogs_by_date_range(
     connection: JiraConnection,
     start_date: String,

@@ -105,7 +105,6 @@ fn load_jira_settings(store: &tauri_plugin_store::Store<tauri::Wry>) -> Option<J
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn save_jira_config(
     app: tauri::AppHandle,
     settings: JiraSettings,
@@ -183,7 +182,6 @@ pub async fn save_jira_config(
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn get_jira_config(app: tauri::AppHandle) -> Result<Option<JiraSettings>, String> {
     let store = match app.store("config.json") {
         Ok(s) => s,
@@ -197,7 +195,6 @@ pub async fn get_jira_config(app: tauri::AppHandle) -> Result<Option<JiraSetting
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn clear_jira_config(app: tauri::AppHandle) -> Result<(), String> {
     log::info!(target: "jira", "Clearing JIRA configuration");
     
@@ -232,7 +229,6 @@ fn clear_keyring() {
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn get_app_settings(app: tauri::AppHandle) -> Result<AppSettings, String> {
     let store = match app.store("config.json") {
         Ok(s) => s,
@@ -275,7 +271,6 @@ pub async fn get_app_settings(app: tauri::AppHandle) -> Result<AppSettings, Stri
 }
 
 #[tauri::command]
-#[specta::specta]
 pub async fn save_app_settings(app: tauri::AppHandle, settings: AppSettings) -> Result<(), String> {
     let store = app.store("config.json").map_err(|e| e.to_string())?;
 
@@ -362,7 +357,6 @@ fn default_general_settings() -> GeneralSettings {
 /// Reset all app configuration to defaults
 /// This is a recovery command for when config is corrupted
 #[tauri::command]
-#[specta::specta]
 pub async fn reset_all_config(app: tauri::AppHandle) -> Result<(), String> {
     log::warn!(target: "jira", "Resetting all configuration to defaults");
     reset_config_file(&app)?;

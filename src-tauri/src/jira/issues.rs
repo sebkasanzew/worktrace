@@ -6,7 +6,6 @@ use super::types::*;
 use super::requests::{create_client_request, RequestConfig};
 
 #[tauri::command]
-#[specta::specta]
 pub async fn jira_api_request(
     url: String,
     username: String,

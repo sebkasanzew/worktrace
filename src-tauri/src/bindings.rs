@@ -1,9 +1,10 @@
 #[cfg(debug_assertions)]
 pub fn export_bindings() {
     use specta_typescript::Typescript;
-    use tauri_specta::{Builder, collect_commands};
+    use tauri_specta::{Builder, ErrorHandlingMode, collect_commands};
 
     let builder = Builder::<tauri::Wry>::new()
+        .error_handling(ErrorHandlingMode::Result)
         .disable_serde_phases()
         .dangerously_cast_bigints_to_number()
         .commands(collect_commands![

@@ -39,7 +39,7 @@ export const jiraStatusCategorySchema = z.object({
 
 export const jiraStatusSchema = z.object({
   name: z.string(),
-  statusCategory: jiraStatusCategorySchema.nullable(),
+  statusCategory: jiraStatusCategorySchema.optional().nullable(),
 })
 
 export const jiraUserSessionSchema = z.object({
@@ -50,16 +50,19 @@ export const jiraUserSessionSchema = z.object({
 
 export const jiraWorklogAuthorSchema = z.object({
   displayName: z.string(),
-  name: z.string().nullable(),
-  emailAddress: z.string().nullable(),
-  avatarUrls: z.array(z.tuple([z.string(), z.string()])).nullable(),
+  name: z.string().optional().nullable(),
+  emailAddress: z.string().optional().nullable(),
+  avatarUrls: z
+    .array(z.tuple([z.string(), z.string()]))
+    .optional()
+    .nullable(),
 })
 
 export const jiraWorklogSchema = z.object({
   id: z.string(),
-  author: jiraWorklogAuthorSchema.nullable(),
-  updateAuthor: jiraWorklogAuthorSchema.nullable(),
-  comment: z.string().nullable(),
+  author: jiraWorklogAuthorSchema.optional().nullable(),
+  updateAuthor: jiraWorklogAuthorSchema.optional().nullable(),
+  comment: z.string().optional().nullable(),
   created: z.string(),
   updated: z.string(),
   started: z.string(),
@@ -98,7 +101,7 @@ export const generalSettingsSchema = z.object({
   alwaysOnTop: z.boolean(),
   customIssueKeys: z.array(z.string()),
   roundingStep: z.number().optional(),
-  language: z.string().nullable(),
+  language: z.string().optional().nullable(),
 })
 
 export const jiraSubtaskFieldsSchema = z.object({
@@ -115,7 +118,7 @@ export const jiraWorklogListResponseSchema = z.object({
 
 export const appSettingsSchema = z.object({
   general: generalSettingsSchema,
-  jira: jiraSettingsSchema.nullable(),
+  jira: jiraSettingsSchema.optional().nullable(),
 })
 
 export const jiraSubtaskSchema = z.object({
@@ -128,7 +131,7 @@ export const jiraFieldsSchema = z.object({
   summary: z.string(),
   status: jiraStatusSchema,
   issuetype: jiraIssueTypeSchema,
-  assignee: jiraAssigneeSchema.nullable(),
+  assignee: jiraAssigneeSchema.optional().nullable(),
   created: z.number(),
   updated: z.number(),
   subtasks: z.array(jiraSubtaskSchema),

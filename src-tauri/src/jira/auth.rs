@@ -1,7 +1,6 @@
 use super::types::*;
 
 #[tauri::command]
-#[specta::specta]
 pub async fn jira_get_current_user(
     url: String,
     username: String,
