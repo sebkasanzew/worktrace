@@ -73,7 +73,7 @@
     "@playwright/test": "1.66.1",
     "@tailwindcss/vite": "4.3.5",
     "@tauri-apps/api": "2.13.0",
-    "@tauri-apps/cli": "2.13.0",
+    "@tauri-apps/cli": "2.13.1",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-big-calendar": "1.16.3",
