@@ -1706,8 +1706,8 @@ packages:
     resolution: {integrity: sha512-pjzuKtY64GYfWizNAJ0fr9VqttZkNiK2iS430LtIHzjBEr6bX8Am2zm4sW4Ro5wjWW5cAlRL1qAMTcXbjNAO2Q==}
     engines: {node: '>=8.0.0'}
 
-  glob@15.0.16:
-    resolution: {integrity: sha512-+3WQYWXYbqfr0veqoOS5ll0bdV6FFGNG+b6uIyhQJvgt4h2z0bhuvwtO3G5TwlmTdNN2whINgJEr2cgqFkSSYw==}
+  glob@15.0.17:
+    resolution: {integrity: sha512-ZClFXPgIQl/n2mIs2fLmWdbzqW73zXTxz3woo0+UkRHC+eN3HqP/y52rWgDtjjXdTJr/lG8gbExvZBAQKWvLHw==}
     engines: {node: 20 || >=22}
 
   globalize@1.7.1:
@@ -3430,7 +3430,7 @@ snapshots:
 
   get-package-type@0.1.0: {}
 
-  glob@15.0.16:
+  glob@15.0.17:
     dependencies:
       minimatch: 11.0.28
       path-scurry: 4.1.6
@@ -3460,7 +3460,7 @@ snapshots:
       '@swc/core': 1.16.32
       chokidar: 6.0.1
       commander: 15.1.0
-      glob: 15.0.16
+      glob: 15.0.17
       html-parse-stringify: 4.0.1
       i18next: 27.2.16(@typescript/typescript6@6.0.2)
       i18next-resources-for-ts: 2.1.2
