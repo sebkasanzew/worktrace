@@ -5,6 +5,9 @@ description = "A minimal desktop app that makes time and work tracking with issu
 authors = ["Sebastian Kasanzew"]
 edition = "2024"
 
+[lints.rust]
+warnings = "deny"
+
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [lib]
@@ -19,8 +22,6 @@ tauri-build = { version = "=2.8.1", features = [] }
 
 [dependencies]
 base64 = "=0.23.1"
-gouqi = "=0.20.0"
-keyring = "=4.2.0"
 log = "=0.4.35"
 reqwest = { version = "=0.13.5", features = ["json"] }
 rust-i18n = "=4.2.4"
@@ -40,6 +41,9 @@ tauri-plugin-updater = "=2.14.1"
 tauri-specta = { version = "=2.0.0-rc.30", features = ["derive", "typescript"] }
 time = { version = "=0.3.55", features = ["parsing", "formatting"] }
 url = "=2.5.9"
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+keyring = "=4.2.0"
 
 [dev-dependencies]
 tokio = { version = "=1.55.0", features = ["rt-multi-thread", "macros"] }

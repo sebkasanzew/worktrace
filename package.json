@@ -15,7 +15,7 @@
     "build:windows": "node scripts/build-with-key.mts tauri build --bundles nsis,msi",
     "build:linux": "node scripts/build-with-key.mts tauri build --bundles deb,appimage",
     "tauri": "tauri",
-    "lint": "biome check .",
+    "lint": "biome check --error-on-warnings .",
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
     "test:e2e": "playwright test",
