@@ -240,8 +240,8 @@ importers:
         specifier: 4.4.0
         version: 4.4.0
       i18next:
-        specifier: 27.2.16
-        version: 27.2.16(@typescript/typescript6@6.0.2)
+        specifier: 27.2.17
+        version: 27.2.17(@typescript/typescript6@6.0.2)
       i18next-browser-languagedetector:
         specifier: 8.3.2
         version: 8.3.2
@@ -267,8 +267,8 @@ importers:
         specifier: 7.94.0
         version: 7.94.0(@types/react@19.3.4)(react@19.3.1)
       react-i18next:
-        specifier: 18.0.4
-        version: 18.0.4(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.16(@typescript/typescript6@6.0.2))(react@19.3.1)
+        specifier: 18.0.5
+        version: 18.0.5(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.17(@typescript/typescript6@6.0.2))(react@19.3.1)
       tailwind-merge:
         specifier: 3.7.3
         version: 3.7.3
@@ -313,8 +313,8 @@ importers:
         specifier: 6.4.0
         version: 6.4.0(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
       i18next-cli:
-        specifier: 1.99.2
-        version: 1.99.2(@types/node@26.6.12)(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(react@19.3.1)
+        specifier: 1.100.0
+        version: 1.100.0(@types/node@26.6.12)(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(react@19.3.1)
       merge-partially:
         specifier: 2.0.2
         version: 2.0.2
@@ -1726,8 +1726,8 @@ packages:
   i18next-browser-languagedetector@8.3.2:
     resolution: {integrity: sha512-7doIITUG/Qo7ZPcZa8aRGkGP7XfnzFJGcoy7GbKVBjwt9kOyJX278+U5rRT2Gw5b3d2wvHh9UfiU+mWib6CINA==}
 
-  i18next-cli@1.99.2:
-    resolution: {integrity: sha512-ZCIVQZAPXgNLdz+bo/JfIIC8tLijToelJxrZPo4EZ7uTvqHT56KkhVHZw9w7ar6EFf7z9nacTjhMABYr1ixsbg==}
+  i18next-cli@1.100.0:
+    resolution: {integrity: sha512-57maZRZUS6VTVvEl66S0hHQlJOGymnaHyToFlz6HM6e/wbED3TgajcpcryUcXujrOoFxqNw6mZ5wAnVH9sTnHQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1735,8 +1735,8 @@ packages:
     resolution: {integrity: sha512-1SwWSlbgpMx/AyWYJvPrg2ns1CzXsaM0olmqfDSm2fIzwbChdkxeaiAXw0xhdNPuo/v8nuwxVTLfpf8NxrdlNw==}
     hasBin: true
 
-  i18next@27.2.16:
-    resolution: {integrity: sha512-eSnnyDZknNWxoqasLCZxf6VsDFwIjLKgLExelNWn74t6rR/EgSE1IJB+KulmXCp2x9AGjGhCBEGUXVfg2HkJYw==}
+  i18next@27.2.17:
+    resolution: {integrity: sha512-VZAEDI25uGsPVmOAeYk8a29XSGmTrJEP83ajqUNXWO301xSAV7/tWMcobE3nkPnI74dZtyo+f7qBLxHCQJYF1w==}
     engines: {node: '>=22'}
     peerDependencies:
       typescript: ^5 || ^6 || ^7
@@ -2038,8 +2038,8 @@ packages:
       '@types/react':
         optional: true
 
-  react-i18next@18.0.4:
-    resolution: {integrity: sha512-RxdUjIJJXFtPy1V431Nq3C8kyZ00X19QUDMrKio8BvsvzNS+D6AyIe2RdY3QVABf9r56yacqz5rTZq9uxW+dXw==}
+  react-i18next@18.0.5:
+    resolution: {integrity: sha512-XS4NF9IjE5BbQuRrK5kmcr+p3INDvUhOJZTYnrDx6R36onK61f142x9e3b/OmnAaD8c99n61fKe7guovi8Tjmg==}
     engines: {node: '>=22'}
     peerDependencies:
       '@types/react': '*'
@@ -3449,7 +3449,7 @@ snapshots:
     dependencies:
       '@babel/runtime': 7.29.20
 
-  i18next-cli@1.99.2(@types/node@26.6.12)(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(react@19.3.1):
+  i18next-cli@1.100.0(@types/node@26.6.12)(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(react@19.3.1):
     dependencies:
       '@croct/json5-parser': 0.2.2
       '@formatjs/icu-messageformat-parser': 3.5.23
@@ -3462,7 +3462,7 @@ snapshots:
       commander: 15.1.0
       glob: 15.0.17
       html-parse-stringify: 4.0.1
-      i18next: 27.2.16(@typescript/typescript6@6.0.2)
+      i18next: 27.2.17(@typescript/typescript6@6.0.2)
       i18next-resources-for-ts: 2.1.2
       jiti: 2.7.0
       jsonc-parser: 3.3.1
@@ -3470,7 +3470,7 @@ snapshots:
       messageformat: 4.1.0
       minimatch: 11.0.28
       nano-spawn: 3.0.0
-      react-i18next: 18.0.4(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.16(@typescript/typescript6@6.0.2))(react@19.3.1)
+      react-i18next: 18.0.5(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.17(@typescript/typescript6@6.0.2))(react@19.3.1)
       yaml: 2.9.1
       yocto-spinner: 1.2.2
     transitivePeerDependencies:
@@ -3489,7 +3489,7 @@ snapshots:
     transitivePeerDependencies:
       - '@swc/helpers'
 
-  i18next@27.2.16(@typescript/typescript6@6.0.2):
+  i18next@27.2.17(@typescript/typescript6@6.0.2):
     optionalDependencies:
       typescript: '@typescript/typescript6@6.0.2'
 
@@ -3732,10 +3732,10 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.4
 
-  react-i18next@18.0.4(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.16(@typescript/typescript6@6.0.2))(react@19.3.1):
+  react-i18next@18.0.5(@types/react@19.3.4)(@typescript/typescript6@6.0.2)(i18next@27.2.17(@typescript/typescript6@6.0.2))(react@19.3.1):
     dependencies:
       html-parse-stringify: 4.0.1
-      i18next: 27.2.16(@typescript/typescript6@6.0.2)
+      i18next: 27.2.17(@typescript/typescript6@6.0.2)
       react: 19.3.1
     optionalDependencies:
       '@types/react': 19.3.4
