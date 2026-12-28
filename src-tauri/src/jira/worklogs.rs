@@ -26,7 +26,7 @@ pub async fn jira_add_worklog(
     let started: OffsetDateTime = OffsetDateTime::parse(&started_str, &Rfc3339)
         .map_err(|e| format!("Invalid 'started' timestamp: {}", e))?;
 
-    let time_format = time::format_description::parse(
+    let time_format = time::format_description::parse_borrowed::<1>(
         "[year]-[month]-[day]T[hour]:[minute]:[second].[subsecond digits:3][offset_hour sign:mandatory][offset_minute]"
     ).map_err(|e| format!("Failed to create time format: {}", e))?;
     let started_formatted = started.format(&time_format)
@@ -110,7 +110,7 @@ pub async fn jira_update_worklog(
     let started: OffsetDateTime = OffsetDateTime::parse(&started_str, &Rfc3339)
         .map_err(|e| format!("Invalid 'started' timestamp: {}", e))?;
     
-    let time_format = time::format_description::parse(
+    let time_format = time::format_description::parse_borrowed::<1>(
         "[year]-[month]-[day]T[hour]:[minute]:[second].[subsecond digits:3][offset_hour sign:mandatory][offset_minute]"
     ).map_err(|e| format!("Failed to create time format: {}", e))?;
     let started_formatted = started.format(&time_format)
@@ -307,7 +307,7 @@ pub async fn jira_get_user_worklogs_by_date_range(
     let config = RequestConfig::from(&connection);
 
     // Parse dates to validate format (YYYY-MM-DD)
-    let date_format = format_description::parse("[year]-[month]-[day]")
+    let date_format = format_description::parse_borrowed::<1>("[year]-[month]-[day]")
         .map_err(|e| format!("Failed to create date format: {}", e))?;
     let start = Date::parse(&start_date, &date_format)
         .map_err(|e| format!("Invalid start_date format (expected YYYY-MM-DD): {}", e))?;
@@ -381,7 +381,7 @@ pub async fn jira_get_user_worklogs_by_date_range(
     let mut total_time_seconds: u64 = 0;
 
     // JIRA date format for parsing worklog 'started' field
-    let jira_format = format_description::parse(
+    let jira_format = format_description::parse_borrowed::<1>(
         "[year]-[month]-[day]T[hour]:[minute]:[second].[subsecond][offset_hour sign:mandatory][offset_minute]"
     ).unwrap_or_default();
 

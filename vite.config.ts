@@ -41,6 +41,11 @@ export default defineConfig({
     },
   },
   build: {
+    rolldownOptions: {
+      onwarn(warning) {
+        throw new Error(`Build warning: ${warning.message}`)
+      },
+    },
     // Tauri supports es2021
     target: process.env.TAURI_PLATFORM === "windows" ? "chrome105" : "safari13",
     // don't minify for debug builds

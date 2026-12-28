@@ -1,3 +1,4 @@
+import { invoke } from "@tauri-apps/api/core"
 import React from "react"
 import ReactDOM from "react-dom/client"
 import App from "./App"
@@ -65,7 +66,6 @@ window.resetConfig = async () => {
   try {
     // Try to reset all config via Tauri command if available
     if (window.__TAURI_INTERNALS__) {
-      const { invoke } = await import("@tauri-apps/api/core")
       await invoke("reset_all_config")
     }
   } catch {

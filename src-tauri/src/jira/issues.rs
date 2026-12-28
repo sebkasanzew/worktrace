@@ -81,7 +81,7 @@ pub async fn jira_api_request(
 /// Handles both RFC3339 and JIRA's custom format
 pub fn parse_jira_date(date_str: Option<&str>) -> i64 {
     // JIRA date format: 2021-01-17T12:34:00.000+0000 (no colon in offset)
-    let jira_format = format_description::parse(
+    let jira_format = format_description::parse_borrowed::<1>(
         "[year]-[month]-[day]T[hour]:[minute]:[second].[subsecond][offset_hour sign:mandatory][offset_minute]"
     ).unwrap_or_default();
 
